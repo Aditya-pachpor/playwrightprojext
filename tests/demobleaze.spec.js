@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const { Home } = require('./pages/Home');
-const { Login } = require('./pages/Login');
+const { Login } = require('./pages/login');
 const { Cart } = require('./pages/Cart');
 
 test.beforeEach('Login and add to cart', async ({ browser }) => {

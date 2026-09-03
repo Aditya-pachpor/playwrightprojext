@@ -6,24 +6,26 @@ test('HandleAutoSuggestion', async ({ page }) => {
 
     await page.goto('https://www.google.com/');
 
-    // await page.locator('#APjFqb').fill('iphone');
-    await page.getByRole('combobox', {name:'search'})
-    await page.getByTestId("")
+    // const searchBox = page.getByRole('combobox', { name: 'search' });
+    const searchBox = page.locator("#ti6dpd")
+
+    await searchBox.fill('iphone');
 
     const getAllOpt = page.locator('//ul[@class="G43f7e"]//li');
 
     console.log(getAllOpt)
-    
+
     const count = await getAllOpt.count();
 
+    console.log('Total suggestions:', count);
 
     for (let i = 0; i < count; i++) {
-        const optionText = await getAllOpt.nth(i).innerText();
 
-        console.log(optionText);
+        const opt = await getAllOpt.nth(i).innerText();
 
-        if (optionText.includes('iphone 16')) {
-            console.log('Suggestion found!');
+        console.log(opt);
+
+        if (opt.includes('iphone 16')) {
             await getAllOpt.nth(i).click();
             break;
         }

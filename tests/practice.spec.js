@@ -1,10 +1,9 @@
         
         
-        import {test , expect} from '@playwright/test';
+        import { test, expect } from '@playwright/test';
 
-
-        page.goto('https://www.demoblaze.com/');
-
-
-        page.locator(":test-is('Laptops')").click();
+test('demo blaze test', async ({ page }) => {
+  await page.goto('https://www.demoblaze.com/');
+  await page.locator(":test-is('Laptops')").click();
+});
         
